@@ -76,14 +76,18 @@ class PaletteModal extends Modal {
     rows.onkeydown = (event) => {
       const step = { ArrowUp: -1, ArrowDown: 1 }[event.key];
       if (!step) return;
+      const target = event.target;
+      if (!(target instanceof rows.ownerDocument.defaultView.Element)) return;
+      const row = target.closest(".colorchoice-palette-row");
+      const buttons = Array.from(rows.querySelectorAll("button")).filter(button => button.classList.contains("colorchoice-palette-choice"));
+      const current = buttons.find(button => button.parentElement === row);
+      if (!current) return;
       event.preventDefault();
-      const buttons = Array.from(rows.querySelectorAll(".colorchoice-palette-choice"));
-      const current = event.target.closest(".colorchoice-palette-row").firstElementChild;
       buttons[(buttons.indexOf(current) + step + buttons.length) % buttons.length].focus();
     };
     const selected = rows.querySelector('[aria-pressed="true"]');
     rows.ownerDocument.defaultView.requestAnimationFrame(() => {
-      if (selected.isConnected) selected.focus();
+      if (selected instanceof rows.ownerDocument.defaultView.HTMLElement && selected.isConnected) selected.focus();
     });
   }
 
@@ -179,11 +183,14 @@ module.exports = class ColorChoicePalette extends Plugin {
       }
     }
     const initial = choices.find(([id]) => id === saved?.palette)
-      || choices.find(([id]) => document.body.classList.contains("colorchoice-" + id));
+      || choices.find(([id]) => this.app.workspace.containerEl.ownerDocument.body.classList.contains("colorchoice-" + id));
     this.apply(initial?.[0] || "accent");
+    this.registerEvent(this.app.workspace.on("window-open", (_, win) => {
+      this.paint(win.document.body, this.choice);
+    }));
     this.dialog = new PaletteModal(this);
     const open = () => {
-      if (!getComputedStyle(document.body).getPropertyValue("--colorchoice-base")) {
+      if (!activeWindow.getComputedStyle(activeDocument.body).getPropertyValue("--colorchoice-base")) {
         new Notice("Choose ColorChoice in Settings → Appearance → Themes first.");
         return;
       }
@@ -193,19 +200,29 @@ module.exports = class ColorChoicePalette extends Plugin {
     this.addCommand({ id: "choose-palette", name: "Choose palette", icon: "palette", callback: open });
   }
 
+  bodies() {
+    const workspace = this.app.workspace;
+    const bodies = new Set([workspace.containerEl.ownerDocument.body]);
+    workspace.iterateAllLeaves(leaf => { bodies.add(leaf.getContainer().doc.body); });
+    return bodies;
+  }
+
+  paint(body, id) {
+    if (this.choice) body.removeClass("colorchoice-palette-" + this.choice);
+    const color = id && this.presets[id]?.color;
+    if (color) body.style.setProperty("--colorchoice-palette-custom", color);
+    else body.style.removeProperty("--colorchoice-palette-custom");
+    if (id) body.addClass("colorchoice-palette-" + id);
+  }
+
   apply(id) {
-    if (this.choice) document.body.removeClass("colorchoice-palette-" + this.choice);
-    const color = this.presets[id]?.color;
-    if (color) document.body.style.setProperty("--colorchoice-palette-custom", color);
-    else document.body.style.removeProperty("--colorchoice-palette-custom");
+    for (const body of this.bodies()) this.paint(body, id);
     this.choice = id;
-    document.body.addClass("colorchoice-palette-" + id);
   }
 
   onunload() {
     this.dialog?.close();
     this.dialog = null;
-    document.body.style.removeProperty("--colorchoice-palette-custom");
-    if (this.choice) document.body.removeClass("colorchoice-palette-" + this.choice);
+    for (const body of this.bodies()) this.paint(body, null);
   }
 };

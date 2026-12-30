@@ -50,7 +50,7 @@ The code uses the Obsidian API for settings and interface controls. It does not 
 
 ## Compatibility
 
-Requires Obsidian 1.16.0 or later. Tested with Obsidian 1.16.2 on macOS, Windows 11, Ubuntu 24.04 ARM64 and an Android 15 phone emulator. Mobile checks also covered iPhone and the landscape palette editor on iPad. Testing on a physical Android device is still pending.
+Requires Obsidian 1.16.0 or later. Version 1.1.2 was tested on macOS, Windows 11, Ubuntu 24.04, iPhone, iPad and an Android 15 phone emulator. The minimum version was checked against the 1.16.0 API definitions only.
 
 The plugin source is in `main.js` and `styles.css`. No build step is required.
 
