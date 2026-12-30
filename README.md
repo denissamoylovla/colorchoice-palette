@@ -50,9 +50,11 @@ The code uses the Obsidian API for settings and interface controls. It does not 
 
 ## Compatibility
 
-Requires Obsidian 1.16.0 or later. Version 1.1.2 was tested on macOS, Windows 11, Ubuntu 24.04, iPhone, iPad and an Android 15 phone emulator. The minimum version was checked against the 1.16.0 API definitions only.
+Requires Obsidian 1.16.0 or later. Version 1.1.3 was tested in Obsidian 1.16.2 on macOS. Version 1.1.2 was tested on macOS, Windows 11, Ubuntu 24.04, iPhone, iPad and an Android 15 phone emulator. The minimum version was checked against the 1.16.0 API definitions only.
 
-The plugin source is in `main.js` and `styles.css`. No build step is required.
+## Building from source
+
+Edit `src/main.js` and `src/styles.css`. Run `npm ci` and `npm run build` with Node.js 22 or later. The build copies the source files byte for byte to the repository root without bundling or minification. Run `npm test` to check that the release files match the source.
 
 ## License
 

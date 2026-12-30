@@ -80,7 +80,7 @@ body:is(.colorchoice-palette-mint, .colorchoice-palette-lavender, .colorchoice-p
 }
 .is-mobile .colorchoice-palette-controls { --colorchoice-swatch-size: 36px; }
 
-.colorchoice-palette-fields { display: contents; }
+.colorchoice-palette-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
 
 /* Phone dialogs remain narrow even in landscape. */
 .is-phone .colorchoice-palette-list small { display: none; }
@@ -90,7 +90,7 @@ body:is(.colorchoice-palette-mint, .colorchoice-palette-lavender, .colorchoice-p
 .is-phone .colorchoice-palette-modal .modal-content {
   padding-inline: 12px;
 }
-:is(.is-phone, .is-mobile) .colorchoice-palette-modal:has(.colorchoice-palette-form) {
+:is(.is-phone, .is-mobile) .colorchoice-palette-editing .colorchoice-palette-modal {
   --cc-inset: max(6px, env(safe-area-inset-top));
   --cc-space: min(var(--cc-visible-height, 100dvh), calc(100dvh - var(--keyboard-height, 0px)));
   max-height: calc(var(--cc-space) - var(--cc-inset) - 12px);
@@ -104,7 +104,7 @@ body:is(.colorchoice-palette-mint, .colorchoice-palette-lavender, .colorchoice-p
   margin: 0 auto;
   transform: none;
 }
-:is(.is-phone, .is-mobile) .colorchoice-palette-modal .modal-content:has(.colorchoice-palette-form) {
+:is(.is-phone, .is-mobile) .colorchoice-palette-editing .colorchoice-palette-modal .modal-content {
   display: flex;
   flex-direction: column;
   min-height: 0;
@@ -118,8 +118,6 @@ body:is(.colorchoice-palette-mint, .colorchoice-palette-lavender, .colorchoice-p
   padding: 0;
 }
 :is(.is-phone, .is-mobile) .colorchoice-palette-fields {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
   padding: 5px;
   overflow-y: auto;
@@ -131,7 +129,7 @@ body:is(.colorchoice-palette-mint, .colorchoice-palette-lavender, .colorchoice-p
   padding: 4px 5px;
 }
 @media (min-width: 540px) and (orientation: landscape) {
-  :is(.is-phone, .is-mobile) .colorchoice-palette-modal:has(.colorchoice-palette-form) {
+  :is(.is-phone, .is-mobile) .colorchoice-palette-editing .colorchoice-palette-modal {
     width: min(560px, 86vw);
   }
   :is(.is-phone, .is-mobile) .colorchoice-palette-fields {
@@ -146,15 +144,15 @@ body:is(.colorchoice-palette-mint, .colorchoice-palette-lavender, .colorchoice-p
 /* Reserve the upper part of a landscape tablet before the keyboard opens.
    Keep the list centered and leave phone and desktop positioning intact. */
 @media (orientation: landscape) {
-  .is-mobile:not(.is-phone) .modal-container:has(.colorchoice-palette-form) {
+  .is-mobile:not(.is-phone) .modal-container.colorchoice-palette-editing {
     align-items: flex-start;
     padding-block-start: 0;
   }
-  .is-mobile:not(.is-phone) .modal.colorchoice-palette-modal:has(.colorchoice-palette-form) {
-    position: fixed !important;
-    inset: max(16px, env(safe-area-inset-top)) 0 auto !important;
-    margin: 0 auto !important;
-    transform: none !important;
+  .is-mobile:not(.is-phone) .modal-container.colorchoice-palette-editing .modal.colorchoice-palette-modal {
+    position: fixed;
+    inset: max(16px, env(safe-area-inset-top)) 0 auto;
+    margin: 0 auto;
+    transform: none;
     height: auto;
   }
 }

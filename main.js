@@ -140,6 +140,7 @@ class PaletteModal extends Modal {
     }
 
     // Leave the keyboard closed until the user selects a text field.
+    this.containerEl.addClass("colorchoice-palette-editing");
     const view = doc.defaultView;
     const viewport = view.visualViewport;
     const update = () => {
@@ -156,6 +157,7 @@ class PaletteModal extends Modal {
     viewport?.addEventListener("scroll", update);
     view.addEventListener("resize", update);
     this.stopTracking = () => {
+      this.containerEl.removeClass("colorchoice-palette-editing");
       this.modalEl.removeClass("colorchoice-palette-pinned");
       viewport?.removeEventListener("resize", update);
       viewport?.removeEventListener("scroll", update);
