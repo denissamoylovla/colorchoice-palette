@@ -1,0 +1,158 @@
+.colorchoice-palette-mint { --colorchoice-palette-color: #AADACA; }
+.colorchoice-palette-lavender { --colorchoice-palette-color: #C9B8EA; }
+.colorchoice-palette-blue { --colorchoice-palette-color: #A8C4E5; }
+.colorchoice-palette-sand { --colorchoice-palette-color: #E3C79E; }
+.colorchoice-palette-rose { --colorchoice-palette-color: #E6B2C3; }
+.colorchoice-palette-bordeaux { --colorchoice-palette-color: #8C2946; }
+.colorchoice-palette-fire { --colorchoice-palette-color: #F05A24; }
+.colorchoice-palette-accent {
+  --colorchoice-palette-color: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+}
+
+/* Override the theme only while the plugin is loaded. */
+body:is(.colorchoice-palette-mint, .colorchoice-palette-lavender, .colorchoice-palette-blue,
+  .colorchoice-palette-sand, .colorchoice-palette-rose, .colorchoice-palette-bordeaux,
+  .colorchoice-palette-fire, .colorchoice-palette-accent):is(.theme-light, .theme-dark) {
+  --colorchoice-accent: var(--colorchoice-palette-custom, var(--colorchoice-palette-color));
+}
+
+.modal.colorchoice-palette-modal { width: min(420px, 94vw); }
+.colorchoice-palette-list { display: grid; gap: 4px; padding: 4px; }
+.colorchoice-palette-list .colorchoice-palette-choice {
+  display: grid;
+  grid-template-columns: 24px 1fr auto 18px;
+  gap: 10px;
+  text-align: start;
+  height: auto;
+  min-height: 44px;
+  white-space: normal;
+  padding: 8px 10px;
+  box-shadow: none;
+  background: transparent;
+}
+.colorchoice-palette-list button:hover { background: var(--background-modifier-hover); }
+.colorchoice-palette-list button[aria-pressed="true"] {
+  background: var(--colorchoice-active);
+  font-weight: var(--font-semibold);
+}
+.colorchoice-palette-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--colorchoice-palette-color);
+  border: 1px solid var(--colorchoice-border);
+}
+.colorchoice-palette-list small { font-size: var(--font-ui-smaller); font-weight: normal; }
+.colorchoice-palette-check { display: flex; }
+@media (max-width: 420px) {
+  .colorchoice-palette-list small { display: none; }
+  .colorchoice-palette-list .colorchoice-palette-choice { grid-template-columns: 24px 1fr 18px; }
+}
+.colorchoice-palette-row, .colorchoice-palette-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.colorchoice-palette-choice, .colorchoice-palette-controls input[type=text] { flex: 1; min-width: 0; }
+.colorchoice-palette-name { overflow-wrap: anywhere; }
+.colorchoice-palette-list button.colorchoice-palette-edit {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.colorchoice-palette-list button.colorchoice-palette-edit:hover { background: var(--background-modifier-hover); }
+.colorchoice-palette-form { display: grid; gap: 20px; padding: 5px; }
+.colorchoice-palette-form label input { display: block; width: 100%; margin-top: 6px; }
+.colorchoice-palette-controls { margin-top: 6px; }
+.colorchoice-palette-controls button:first-child { margin-inline-end: auto; }
+
+/* Keep the active color visible against a matching dialog background. */
+.colorchoice-palette-controls input[type="color"]::-webkit-color-swatch {
+  box-sizing: border-box;
+  width: var(--colorchoice-swatch-size, 18px);
+  height: var(--colorchoice-swatch-size, 18px);
+  margin: auto;
+  flex: none;
+  align-self: center;
+  border: 1px solid color-mix(in srgb, var(--text-normal) 90%, var(--background-primary));
+}
+.is-mobile .colorchoice-palette-controls { --colorchoice-swatch-size: 36px; }
+
+.colorchoice-palette-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+
+/* Phone dialogs remain narrow even in landscape. */
+.is-phone .colorchoice-palette-list small { display: none; }
+.is-phone .colorchoice-palette-list .colorchoice-palette-choice {
+  grid-template-columns: 24px minmax(0, 1fr) 18px;
+}
+.is-phone .colorchoice-palette-modal .modal-content {
+  padding-inline: 12px;
+}
+:is(.is-phone, .is-mobile) .colorchoice-palette-editing .colorchoice-palette-modal {
+  --cc-inset: max(6px, env(safe-area-inset-top));
+  --cc-space: min(var(--cc-visible-height, 100dvh), calc(100dvh - var(--keyboard-height, 0px)));
+  max-height: calc(var(--cc-space) - var(--cc-inset) - 12px);
+  display: flex;
+  flex-direction: column;
+}
+:is(.is-phone, .is-mobile) .colorchoice-palette-modal.colorchoice-palette-pinned {
+  position: fixed;
+  top: calc(var(--cc-visible-top, 0px) + var(--cc-inset));
+  inset-inline: 0;
+  margin: 0 auto;
+  transform: none;
+}
+:is(.is-phone, .is-mobile) .colorchoice-palette-editing .colorchoice-palette-modal .modal-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding-block: 0 6px;
+}
+:is(.is-phone, .is-mobile) .colorchoice-palette-form {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  gap: 4px;
+  padding: 0;
+}
+:is(.is-phone, .is-mobile) .colorchoice-palette-fields {
+  gap: 10px;
+  padding: 5px;
+  overflow-y: auto;
+  min-height: 0;
+}
+:is(.is-phone, .is-mobile) .colorchoice-palette-form > .colorchoice-palette-controls {
+  flex: none;
+  margin: 0;
+  padding: 4px 5px;
+}
+@media (min-width: 540px) and (orientation: landscape) {
+  :is(.is-phone, .is-mobile) .colorchoice-palette-editing .colorchoice-palette-modal {
+    width: min(560px, 86vw);
+  }
+  :is(.is-phone, .is-mobile) .colorchoice-palette-fields {
+    grid-template-columns: minmax(0, 1fr) minmax(170px, 1fr);
+  }
+  :is(.is-phone, .is-mobile) .colorchoice-palette-modal.colorchoice-palette-pinned .colorchoice-palette-fields { padding-inline-end: 58px; }
+  :is(.is-phone, .is-mobile) .colorchoice-palette-modal.colorchoice-palette-pinned .modal-header {
+    display: none;
+  }
+}
+
+/* Reserve the upper part of a landscape tablet before the keyboard opens.
+   Keep the list centered and leave phone and desktop positioning intact. */
+@media (orientation: landscape) {
+  .is-mobile:not(.is-phone) .modal-container.colorchoice-palette-editing {
+    align-items: flex-start;
+    padding-block-start: 0;
+  }
+  .is-mobile:not(.is-phone) .modal-container.colorchoice-palette-editing .modal.colorchoice-palette-modal {
+    position: fixed;
+    inset: max(16px, env(safe-area-inset-top)) 0 auto;
+    margin: 0 auto;
+    transform: none;
+    height: auto;
+  }
+}
