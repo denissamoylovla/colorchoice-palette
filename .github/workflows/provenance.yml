@@ -1,0 +1,33 @@
+name: Verify and attest plugin files
+on:
+  push:
+    tags: ["[0-9]*.[0-9]*.[0-9]*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+
+jobs:
+  provenance:
+    if: github.repository == 'denissamoylovla/colorchoice-palette' && github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Rebuild from the tagged source
+        run: |
+          test "$GITHUB_REF_NAME" = "$(node -p 'require("./manifest.json").version')"
+          npm ci --offline --ignore-scripts --no-audit --no-fund
+          npm run build
+          npm test
+          git diff --exit-code -- main.js styles.css manifest.json
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
+        with:
+          create-storage-record: false
+          subject-path: |
+            main.js
+            styles.css
+            manifest.json
