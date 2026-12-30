@@ -1,0 +1,13 @@
+{
+  "id": "colorchoice-palette",
+  "name": "ColorChoice Palette",
+  "version": "1.1.1",
+  "minAppVersion": "1.16.0",
+  "description": "Switch, rename and customize seven color presets for the ColorChoice theme from the ribbon.",
+  "author": "denissamoylovla",
+  "isDesktopOnly": false,
+  "authorUrl": "https://github.com/denissamoylovla",
+  "fundingUrl": {
+    "Buy Me a Coffee": "https://buymeacoffee.com/denissamoylov"
+  }
+}
