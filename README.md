@@ -54,7 +54,7 @@ Requires Obsidian 1.16.0 or later. Version 1.1.3 was tested in Obsidian 1.16.2 o
 
 ## Building from source
 
-Edit `src/main.js` and `src/styles.css`. Run `npm ci` and `npm run build` with Node.js 22 or later. The build copies the source files byte for byte to the repository root without bundling or minification. Run `npm test` to check that the release files match the source.
+Edit `src/palette.js` and `src/palette.css`. Run `npm ci` and `npm run build` with Node.js 22 or later. The build copies the source files byte for byte to the repository root without bundling or minification. Run `npm test` to check that the release files match the source.
 
 ## License
 
