@@ -21,6 +21,12 @@ jobs:
         run: |
           test "$GITHUB_REF_NAME" = "$(node -p 'require("./manifest.json").version')"
           npm ci --offline --ignore-scripts --no-audit --no-fund
+          # Rebuild without pre-existing JS or CSS release files.
+          clean_dir=$(mktemp -d)
+          cp -R src build.cjs package.json package-lock.json "$clean_dir/"
+          (cd "$clean_dir" && npm run build)
+          cmp main.js "$clean_dir/main.js"
+          cmp styles.css "$clean_dir/styles.css"
           npm run build
           npm test
           git diff --exit-code -- main.js styles.css manifest.json
